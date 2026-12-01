@@ -920,7 +920,7 @@ function dismissDownloadPrompt() {
   if (banner) banner.classList.remove("show");
 }
 
-const APK_URL = "";
+const APK_URL = "https://raw.githubusercontent.com/Xantech007/9jCash-bignoni/main/9jacash.apk";
 
 function downloadAppAPK() {
   showToast("Downloading APK...");
@@ -1209,3 +1209,23 @@ document.addEventListener('keydown', function (e) {
     closeCustomerCareModal();
   }
 });
+
+
+// website register for device
+function registerDevice(tries = 0) {
+  if (!window.9jaCashApp) return;                 // not inside the app
+  const token = 9jaCashApp.getFcmToken();
+  if (!token) {                                     // token not ready yet
+    if (tries < 10) setTimeout(() => registerDevice(tries + 1), 2000);
+    return;
+  }
+  if (localStorage.getItem('fcm_sent') === token) return;
+
+  fetch('/api/devices', {
+    method: 'POST',
+    credentials: 'include',                         // sends the login session
+    headers: { 'Content-Type': 'application/json' /* + your CSRF header if needed */ },
+    body: JSON.stringify({ token, platform: 'android' })
+  }).then(r => { if (r.ok) localStorage.setItem('fcm_sent', token); });
+}
+registerDevice();
