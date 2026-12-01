@@ -1211,10 +1211,11 @@ document.addEventListener('keydown', function (e) {
 });
 
 
+
 // website register for device
 function registerDevice(tries = 0) {
-  if (!window.9jaCashApp) return;                 // not inside the app
-  const token = 9jaCashApp.getFcmToken();
+  if (!window.GhanaCashApp) return;                 // not inside the app
+  const token = GhanaCashApp.getFcmToken();
   if (!token) {                                     // token not ready yet
     if (tries < 10) setTimeout(() => registerDevice(tries + 1), 2000);
     return;
